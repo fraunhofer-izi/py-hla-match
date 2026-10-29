@@ -361,8 +361,7 @@ class MatchResult:
         ):
             logger.warning(
                 f"One or more required alleles are missing for DPB1 to call "
-                f"EBI API, got P1:'{patient_dpb1}', P2:'{patient_dpb2}', "
-                f"D1:'{donor_dpb1}', D2:'{donor_dpb2}'. dpb1_tce_result "
+                f"EBI API dpb1_tce_result "
                 f"remains unchanged ({self.dpb1_tce_result})"
             )
             return None
@@ -1092,8 +1091,7 @@ def multi_locus_match(
         if all(level == AlleleMatchLevel.NOT_ASSESSABLE
                for level in match_result.allele_match_levels):
             logger.warning(
-                f"Typing resolution insufficient for locus {locus} "
-                f"(patient {patient_pair} / donor {donor_pair})."
+                f"Typing resolution insufficient for locus {locus}."
             )
         results.append(match_result)
 

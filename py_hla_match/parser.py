@@ -203,7 +203,7 @@ class HLADataSource:
                 hla_pairs.append(HLAPair(hla1=alleles[0], hla2=alleles[1]))
             else:
                 logger.warning(
-                    f"Unpaired allele {alleles[0].allele_string} in row {idx}."
+                    f"Unpaired allele in row {idx}."
                 )
 
         logger.debug(
