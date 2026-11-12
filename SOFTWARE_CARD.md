@@ -35,7 +35,7 @@ All results follow explicit, deterministic rules.
 
 ## Risks and Limitations
 
-Match categories depend on the configured IMGT/HLA database version. Users must ensure that the chosen version iscorrect  for their research data.
+Match categories depend on the configured IMGT/HLA database version. Users must ensure that the chosen version is correct for their research data.
 
 The optional DPB1 lookup depends on an external service (EBI). Availability and behaviour of this service are outside the control of this library
 
