@@ -85,9 +85,11 @@ via P-group affiliation. If ARD representations differ:
 | Condition | Classification |
 | ----------- | --------------- |
 | Field 1 (allele group) differs | `ANTIGEN_MISMATCH` |
-| Field 1 identical, ARD field 2 differs | `ALLELE_MISMATCH` |
+| Field 1 identical, ARD field 2 differs and alleles | `ALLELE_MISMATCH` |
 | DRB3/4/5: same broad locus, different sublocus | `SUBLOCUS_MISMATCH` |
 | Insufficient resolution for comparison | `NOT_ASSESSABLE` |
+
+If ARD representation of alleles does not differ, the Pair is reported as `ARD_MATCH`.
 
 ### Stage 2: Match Refinement (ARD-matched pairs only)
 
@@ -104,24 +106,26 @@ Pairs classified as `ARD_MATCH` are refined along two independent dimensions:
 
 | Level | Condition | Example |
 | ------- | ----------- | --------- |
-| `NOT_ASSESSABLE` | Only 2 fields typed | `A*02:01` vs `A*02:01` |
-| `ARD_MATCH_ONLY` | Field 2 fields differ but allels share P group | `A*01:01` vs `A*01:510` |
+| `NOT_ASSESSABLE` | Group-code (P/G) designation on at least one side | `A*01:02P` vs `A*01:01:01` |
+| `ARD_MATCH_ONLY` | Field 2 differs but alleles are ARD-equivalent (P or G group) | `A*02:66` vs `A*02:75` |
 | `FULL_PROTEIN_MATCH` | Fields 1–2 identical, field 3 differs or untyped | `A*02:01:01` vs `A*02:01:02` |
 | `CODING_SEQUENCE_MATCH` | Fields 1–3 identical, field 4 differs or untyped | `A*02:01:01:01` vs `A*02:01:01:02` |
 | `EXACT_ALLELE_MATCH` | All 4 fields identical | `A*02:01:01:01` vs `A*02:01:01:01` |
 
-### Certainty
+**Certainty**
 
-Each level carries a certainty indicator:
+**ARD match level** and **Molecular match level** carry a certainty indicator:
 
 - **`CERTAIN`**: typing resolution is sufficient to confirm the level
 - **`UNCERTAIN`**: a higher level remains possible given untyped fields
+
 
 ## Examples
 
 The examples below illustrate key design choices that Py-HLA-Match makes explicit.
 
-Each is drawn directly from the test suite and is independently reproducible.
+Each is drawn directly from the test suite and is independently reproducible;
+the examples shown are stable across IPD-IMGT/HLA releases 3.55.0 and 3.66.0.
 
 ### Resolution-aware certainty
 
@@ -153,7 +157,7 @@ r = allele_pair_match(patient, donor)
 # r.molecular_match_levels      -> (CODING_SEQUENCE_MATCH, CODING_SEQUENCE_MATCH)
 # r.molecular_match_certainties -> (UNCERTAIN, UNCERTAIN)
 
-# 2-field identical -> FULL_PROTEIN_MATCH, UNCERTAIN
+# 2-field typing on both sides -> FULL_PROTEIN_MATCH, UNCERTAIN
 patient = HLAPair(HLA("A*01:01"), HLA("A*01:02"))
 donor   = HLAPair(HLA("A*01:02"), HLA("A*01:01"))
 r = allele_pair_match(patient, donor)
@@ -163,7 +167,7 @@ r = allele_pair_match(patient, donor)
 
 ### ARD equivalence is not sequence identity
 
-Alleles with different names can share the same ARD reduction. Py-HLA-Match
+Alleles with different names can share the same ARD. Py-HLA-Match
 explicitly distinguishes immunological equivalence from sequence identity:
 
 ```python
@@ -174,6 +178,13 @@ r = allele_pair_match(patient, donor)
 # r.allele_match_levels    -> (ARD_MATCH, ARD_MATCH)
 # r.ard_match_levels       -> (G_GROUP_MATCH, G_GROUP_MATCH)
 # r.molecular_match_levels -> (ARD_MATCH_ONLY, ARD_MATCH_ONLY)
+
+# same pattern at P-group level: A*02:66 and A*02:75 are both in P group A*02:01P
+patient = HLAPair(HLA("A*02:66"), HLA("A*02:66"))
+donor   = HLAPair(HLA("A*02:75"), HLA("A*02:75"))
+r = allele_pair_match(patient, donor)
+# r.ard_match_levels       -> (P_GROUP_MATCH, P_GROUP_MATCH)
+# r.molecular_match_levels -> (ARD_MATCH_ONLY, ARD_MATCH_ONLY)
 ```
 
 `ARD_MATCH_ONLY` indicates that the alleles are equivalent at the antigen
@@ -182,14 +193,19 @@ recognition domain but differ in their full sequence.
 ### Expression suffix policy
 
 Expression suffixes (N, L, S, C, A, Q) are evaluated under a configurable
-policy. The default treats risk-associated suffixes as functional mismatches
-and questionable expression (Q) as not assessable:
+policy. By default, an altered-expression suffix compared against a normally
+expressed allele, or against a different altered-expression suffix, is treated
+as an allele mismatch; identical altered-expression suffixes and questionable
+expression (Q) are not assessable:
 
 ```python
 from py_hla_match.matching import allele_match
 
-# Null allele vs expressed -> ALLELE_MISMATCH (default)
-allele_match(HLA("C*03:693"), HLA("C*03:20N"))   # -> ALLELE_MISMATCH
+# Altered-expression (null) allele vs normally expressed -> ALLELE_MISMATCH (default)
+allele_match(HLA("A*24:09N"), HLA("A*24:02"))     # -> ALLELE_MISMATCH
+
+# Identical altered-expression suffixes -> NOT_ASSESSABLE (default)
+allele_match(HLA("A*24:09N"), HLA("A*24:09N"))    # -> NOT_ASSESSABLE
 
 # Questionable expression -> NOT_ASSESSABLE (default)
 allele_match(HLA("A*01:436Q"), HLA("A*01:01:70"))  # -> NOT_ASSESSABLE
