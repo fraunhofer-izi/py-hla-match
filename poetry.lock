@@ -856,14 +856,14 @@ tests = ["pytest", "pytest-cov", "pytest-lazy-fixtures"]
 
 [[package]]
 name = "py-ard"
-version = "2.4.3"
+version = "2.4.6"
 description = "ARD reduction for HLA with Python"
 optional = false
 python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "py_ard-2.4.3-py3-none-any.whl", hash = "sha256:1ed8f71ad67c711cb64617a9e7f8341b206d2c4ca01323feee191e34c1e61906"},
-    {file = "py_ard-2.4.3.tar.gz", hash = "sha256:d6373a7da79da2f086a0c0c38479e861c1ea09f3fff6a59030932b9263ae8d7c"},
+    {file = "py_ard-2.4.6-py3-none-any.whl", hash = "sha256:f0f0b5116a133bb4f267877358c342c606f9b5edb8b5d6b1fd9affaf05c5446e"},
+    {file = "py_ard-2.4.6.tar.gz", hash = "sha256:80cb8fb0bac7d8fff07eb8dc01e9903c0f3f9b7e21d88fcbe6c26b3b8e37cc27"},
 ]
 
 [package.dependencies]
