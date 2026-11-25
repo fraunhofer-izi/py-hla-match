@@ -1,0 +1,41 @@
+name: Zenodo Metadata
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to sync, for example v0.1.0
+        required: true
+        type: string
+      mode:
+        description: "check is read-only; sync writes"
+        required: true
+        default: sync
+        type: choice
+        options:
+          - check
+          - sync
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zenodo-metadata
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Sync Zenodo metadata
+        uses: tiadams/zenodo-schema-sync@v1.0.0
+        with:
+          mode: ${{ inputs.mode || 'sync' }}
+          version: ${{ inputs.tag }}
+          token: ${{ secrets.ZENODO_TOKEN }}

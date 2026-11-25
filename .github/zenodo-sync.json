@@ -1,0 +1,301 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tiadams/zenodo-schema-sync/main/schema/zenodo-sync.schema.json",
+  "concept": "19593512",
+  "repository": "https://github.com/fraunhofer-izi/py-hla-match",
+  "access": {
+    "record": "public",
+    "files": "restricted",
+    "embargo": {
+      "active": false
+    }
+  },
+  "files": {
+    "enabled": false
+  },
+  "metadata": {
+    "resource_type": "software",
+    "title": "Py-HLA-Match: a Python library for structured donor-recipient HLA match classification",
+    "description": "Py-HLA-Match is a Python library for standardised, rule-based computation of HLA (human leukocyte antigen) match categories. It reads HLA genotype data from tabular formats, validates allele strings against HLA nomenclature, and classifies pairwise allele comparisons into deterministic match/mismatch categories, including allele, antigen, and antigen recognition domain (ARD) matches, with optional DPB1 T-cell epitope classification. The software is intended for research use, including retrospective analyses, method development, benchmarking, and in-silico studies in immunogenetics, transplantation, and related fields.",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Georg",
+          "family_name": "Popp",
+          "identifiers": [
+            {
+              "identifier": "0009-0003-4251-4093",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "contactperson",
+        "affiliations": [
+          {
+            "name": "Fraunhofer Institute for Cell Therapy and Immunology IZI, Leipzig, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Tim",
+          "family_name": "Adams",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-2823-0102",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "researcher",
+        "affiliations": [
+          {
+            "name": "Fraunhofer Institute for Algorithms and Scientific Computing SCAI, Schloss Birlinghoven, Sankt Augustin, Germany"
+          }
+        ]
+      }
+    ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Gülüstan",
+          "family_name": "Sürücü"
+        },
+        "role": "datacollector",
+        "affiliations": [
+          {
+            "name": "Medical Department, Division of Hematology, Oncology and Tumor Immunology, Charité – Universitätsmedizin Berlin, Charitéplatz 1, 10117 Berlin, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Samad",
+          "family_name": "Kor"
+        },
+        "role": "datacollector",
+        "affiliations": [
+          {
+            "name": "Medical Department, Division of Hematology, Oncology and Tumor Immunology, Charité – Universitätsmedizin Berlin, Charitéplatz 1, 10117 Berlin, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Markus",
+          "family_name": "Kreuz",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-0520-8391",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "other",
+        "affiliations": [
+          {
+            "name": "Fraunhofer Institute for Cell Therapy and Immunology IZI, Leipzig, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Christoph",
+          "family_name": "Kämpf",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-3470-6779",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "other",
+        "affiliations": [
+          {
+            "name": "Fraunhofer Institute for Cell Therapy and Immunology IZI, Leipzig, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Alexander",
+          "family_name": "Scholz",
+          "identifiers": [
+            {
+              "identifier": "0009-0002-1072-3061",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "other",
+        "affiliations": [
+          {
+            "name": "Fraunhofer Institute for Cell Therapy and Immunology IZI, Leipzig, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Holger",
+          "family_name": "Fröhlich",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-5328-1243",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "supervisor",
+        "affiliations": [
+          {
+            "name": "Fraunhofer Institute for Algorithms and Scientific Computing SCAI, Schloss Birlinghoven, Sankt Augustin, Germany"
+          },
+          {
+            "name": "Bonn-Aachen International Center for Information Technology (b-it), University of Bonn, Bonn, Germany"
+          },
+          {
+            "name": "Institute for Digital Medicine, University Hospital Bonn, Bonn, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Olaf",
+          "family_name": "Penack",
+          "identifiers": [
+            {
+              "identifier": "0000-0003-4876-802X",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "projectmember",
+        "affiliations": [
+          {
+            "name": "Medical Department, Division of Hematology, Oncology and Tumor Immunology, Charité – Universitätsmedizin Berlin, Charitéplatz 1, 10117 Berlin, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Stephan",
+          "family_name": "Fricke",
+          "identifiers": [
+            {
+              "identifier": "0009-0004-2413-2208",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "supervisor",
+        "affiliations": [
+          {
+            "name": "Fraunhofer Institute for Cell Therapy and Immunology IZI, Leipzig, Germany"
+          },
+          {
+            "name": "Otto von Guericke University Magdeburg, Medical Faculty, Institute for Clinical Immunology and Cell Therapeutics, Leipziger Str. 44, 39120 Magdeburg, Germany"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Kristin",
+          "family_name": "Reiche",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-4452-4872",
+              "scheme": "orcid"
+            }
+          ]
+        },
+        "role": "supervisor",
+        "affiliations": [
+          {
+            "name": "Fraunhofer Institute for Cell Therapy and Immunology IZI, Leipzig, Germany"
+          },
+          {
+            "name": "Institute of Clinical Immunology, Medical Faculty, University of Leipzig, Leipzig, Germany"
+          },
+          {
+            "name": "Interdisciplinary Transformation University (IT:U), Linz, Austria"
+          },
+          {
+            "name": "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI), Dresden/Leipzig, Germany"
+          },
+          {
+            "name": "School of Embedded Composite Artificial Intelligence (SECAI), Dresden/Leipzig, Germany"
+          }
+        ]
+      }
+    ],
+    "additional_titles": [
+      {
+        "title": "Py-HLA-Match",
+        "type": "alternative-title",
+        "lang": "eng"
+      }
+    ],
+    "additional_descriptions": [
+      {
+        "description": "Research use only. This software is not certified or conformity assessed as a medical device or in-vitro diagnostic medical device and must not be used for diagnosis or therapy of patients. If you use this software, please cite it using the metadata from this record.",
+        "type": "notes",
+        "lang": "eng"
+      }
+    ],
+    "publisher": "Zenodo",
+    "subjects": [
+      "HLA",
+      "human leukocyte antigen",
+      "HLA research",
+      "HLA typing",
+      "HLA matching",
+      "transplant immunology",
+      "immunogenetics",
+      "ARD",
+      "antigen recognition domain",
+      "IPD-IMGT/HLA",
+      "T-cell epitope (TCE)",
+      "Python library",
+      "retrospective studies",
+      "bioinformatics",
+      "histocompatibility",
+      "transplantation"
+    ],
+    "languages": [
+      "eng"
+    ],
+    "rights": [
+      "apache-2.0"
+    ],
+    "copyright": "Copyright 2025 Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/fraunhofer-izi/py-hla-match",
+        "relation_type": "issupplementedby",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://pypi.org/project/py-hla-match/",
+        "relation_type": "issupplementedby",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "custom_fields": {
+    "code:codeRepository": "https://github.com/fraunhofer-izi/py-hla-match",
+    "code:programmingLanguage": [
+      "python"
+    ],
+    "code:developmentStatus": "active"
+  }
+}
