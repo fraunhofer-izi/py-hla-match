@@ -30,6 +30,9 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Metadata sync is optional; a Zenodo outage or missing token must not
+    # turn the commit CI red or block merges.
+    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
