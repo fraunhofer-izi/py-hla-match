@@ -10,7 +10,9 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pin to 24.04: actions/setup-python has no prebuilt Python 3.9 for
+    # ubuntu-26.04 (current ubuntu-latest), which made the 3.9 job fail.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
