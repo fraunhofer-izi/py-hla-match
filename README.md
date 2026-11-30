@@ -74,22 +74,22 @@ print(df.head())
 
 ## Matching Logic
 
-Py-HLA-Match classifies each donor–recipient allele pair through in two stages
+Py-HLA-Match classifies each donor–recipient allele pair in two stages
 that follow IPD-IMGT/HLA nomenclature semantics.
 
 ### Stage 1: Mismatch Detection
 
 Both alleles are reduced to their ARD (antigen recognition domain) equivalent
-via P-group affiliation. If ARD representations differ:
+via P- or G-group affiliation (py-ard 'lgx' reduction). If ARD representations differ:
 
 | Condition | Classification |
 | ----------- | --------------- |
 | Field 1 (allele group) differs | `ANTIGEN_MISMATCH` |
-| Field 1 identical, ARD field 2 differs and alleles | `ALLELE_MISMATCH` |
+| Field 1 identical, field 2 differs at the ARD (no shared P- or G-group) | `ALLELE_MISMATCH` |
 | DRB3/4/5: same broad locus, different sublocus | `SUBLOCUS_MISMATCH` |
 | Insufficient resolution for comparison | `NOT_ASSESSABLE` |
 
-If ARD representation of alleles does not differ, the Pair is reported as `ARD_MATCH`.
+If ARD representation of alleles does not differ, the pair is reported as `ARD_MATCH`.
 
 ### Stage 2: Match Refinement (ARD-matched pairs only)
 
@@ -193,9 +193,10 @@ recognition domain but differ in their full sequence.
 ### Expression suffix policy
 
 Expression suffixes (N, L, S, C, A, Q) are evaluated under a configurable
-policy. By default, an altered-expression suffix compared against a normally
+policy. The policy is consulted only for pairs that are ARD-equivalent in
+stage 1, so antigen-group mismatches dominate regardless of suffixes. By default, an altered-expression suffix compared against a normally
 expressed allele, or against a different altered-expression suffix, is treated
-as an allele mismatch; identical altered-expression suffixes and questionable
+as an allele mismatch. Identical altered-expression suffixes and questionable
 expression (Q) are not assessable:
 
 ```python
