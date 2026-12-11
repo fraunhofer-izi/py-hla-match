@@ -67,7 +67,6 @@ from demo.scripts.synthetic_data_generator import SyntheticDataGenerator
 # The Agg backend has to be selected before pyplot is imported.
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 from matplotlib.ticker import (  # noqa: E402
     FixedFormatter,
     FixedLocator,
@@ -106,7 +105,6 @@ BLUE = "#0072B2"
 ORANGE = "#E69F00"
 GREEN = "#009E73"
 VERMILLION = "#D55E00"
-PURPLE = "#CC79A7"
 GREY = "#666666"
 
 # ---------------------------------------------------------------------------
@@ -821,75 +819,6 @@ def plot_scaling(scaling: pd.DataFrame, path_stem: Path) -> None:
     _save_figure(figure, path_stem)
 
 
-def plot_workflow(path_stem: Path) -> None:
-    """Draw the input -> parsing -> ARD -> matching -> output schematic."""
-    _configure_matplotlib()
-
-    figure = plt.figure(figsize=(7.2, 3.15))
-    ax = figure.add_axes((0, 0, 1, 1))
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 46)
-    ax.axis("off")
-
-    boxes = [
-        (17.0, 32.0, "Patient & donor input",
-         "recipient/donor CSVs\n"
-         "12 HLA columns, 6 loci\n"
-         "mixed typing resolution",
-         "#FDF0DC", ORANGE),
-        (50.0, 32.0, "Parse & normalise",
-         "HLA strings \u2192 HLA objects\n"
-         "syntax and resolution check\n"
-         "streamed in chunks",
-         "#E7F0F7", BLUE),
-        (83.0, 32.0, "py-ARD validation & reduction",
-         "allele syntax validated\n"
-         "P/G groups \u2192 ARD\n"
-         f"IMGT/HLA {IMGT_VERSION_LABEL}",
-         "#E7F0F7", BLUE),
-        (83.0, 11.0, "Pairwise matching",
-         "allele \u00b7 ARD \u00b7 molecular\n"
-         "level for every locus\n"
-         "row-aligned pairs",
-         "#E7F0F7", BLUE),
-        (50.0, 11.0, "Certainty flags & policy",
-         "per-locus match level\n"
-         "suffix policy N, L, S, C, A, Q\n"
-         "low-resolution flags",
-         "#E7F0F7", BLUE),
-        (17.0, 11.0, "Results table",
-         "CSV or Excel export\n"
-         "match levels + certainties\n"
-         "optional detail columns",
-         "#F5E9F1", PURPLE),
-    ]
-
-    width, height = 28.0, 13.0
-    for x, y, title, detail, face, edge in boxes:
-        ax.add_patch(FancyBboxPatch(
-            (x - width / 2, y - height / 2), width, height,
-            boxstyle="round,pad=0,rounding_size=1.6",
-            linewidth=0.9, edgecolor=edge, facecolor=face, zorder=2,
-        ))
-        ax.text(x, y + height / 2 - 3.0, title, ha="center", va="center",
-                fontsize=7.2, fontweight="bold", color="#1A1A1A", zorder=3)
-        ax.text(x, y - 2.2, detail, ha="center", va="center",
-                fontsize=6.6, color="#333333", linespacing=1.40, zorder=3)
-
-    arrow_style = dict(arrowstyle="-|>", mutation_scale=7, linewidth=0.7,
-                       color="#555555", shrinkA=0, shrinkB=0, zorder=1)
-    for start, end in (
-        ((31.0, 32.0), (36.0, 32.0)),
-        ((64.0, 32.0), (69.0, 32.0)),
-        ((83.0, 25.5), (83.0, 17.5)),
-        ((69.0, 11.0), (64.0, 11.0)),
-        ((36.0, 11.0), (31.0, 11.0)),
-    ):
-        ax.add_patch(FancyArrowPatch(start, end, **arrow_style))
-
-    _save_figure(figure, path_stem)
-
-
 def plot_resolution(resolution: pd.DataFrame, path_stem: Path) -> None:
     """Plot time, throughput and peak memory per typing resolution."""
     _configure_matplotlib()
@@ -1451,15 +1380,6 @@ def _write_figure_tex(settings: Settings, scaling: pd.DataFrame,
             "low-resolution reporting path rather than discriminating "
             "matching. " + method,
         ),
-        (
-            "fig_workflow.pdf", "fig:workflow",
-            "Processing stages of py-hla-match. Row-aligned patient and "
-            "donor records are parsed and normalised, validated and "
-            "reduced to antigen-recognition domains (ARDs) with py-ARD, "
-            "compared at the allele, ARD and molecular levels for every "
-            "locus, annotated with certainty flags under the expression "
-            "suffix policy, and written to a tabular result file.",
-        ),
     ]
     blocks = [
         template.format(filename=filename, caption=caption, label=label)
@@ -1682,7 +1602,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not settings.skip_plots:
         plot_scaling(scaling, work_dir / "fig_scaling")
         plot_resolution(resolution, work_dir / "fig_resolution")
-        plot_workflow(work_dir / "fig_workflow")
         _write_figure_tex(settings, scaling, resolution, ard_startup_s)
         logger.info("wrote figures to %s", work_dir)
 
