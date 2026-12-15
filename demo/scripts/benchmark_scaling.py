@@ -15,7 +15,7 @@ and the fastest pass is reported.
 
 Usage::
 
-    pip install matplotlib numpy
+    pip install matplotlib numpy pillow
     python demo/scripts/benchmark_scaling.py --quick
     python demo/scripts/benchmark_scaling.py --repeat 3
 
@@ -25,7 +25,7 @@ change can be reproduced.
 
 Results are written to ``demo/data/benchmark`` by default: CSV, Markdown
 and LaTeX tables, the per-pass run log, the typing-string space, the
-suffix-policy table, PDF/PNG figures with matching ``figures.tex``,
+suffix-policy table, PDF/PNG/TIFF figures with matching ``figures.tex``,
 ``notes.md`` and ``manifest.json``.  Synthetic input is generated from a
 fixed seed, so repeated runs reproduce the data and differ only by
 run-to-run noise.
@@ -56,6 +56,7 @@ import numpy as np
 import pandas as pd
 import py_hla_match
 import pyard
+from PIL import Image
 from py_hla_match.export import PairwiseMatch
 from py_hla_match.hla import HLA
 from py_hla_match.parser import HLADataSource
@@ -703,9 +704,15 @@ def _configure_matplotlib() -> None:
 
 
 def _save_figure(figure, path_stem: Path) -> None:
-    """Write a figure as a 600 dpi PDF and PNG and close it."""
+    """Write a figure as PDF, PNG and LZW-compressed RGB TIFF."""
     for suffix in ("pdf", "png"):
         figure.savefig(path_stem.with_suffix(f".{suffix}"), dpi=600)
+    path = path_stem.with_suffix(".tiff")
+    figure.savefig(
+        path, dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+    with Image.open(path) as image:
+        rgb = image.convert("RGB")
+    rgb.save(path, format="TIFF", compression="tiff_lzw", dpi=(600, 600))
     plt.close(figure)
 
 
